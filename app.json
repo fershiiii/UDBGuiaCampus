@@ -1,29 +1,56 @@
 {
   "expo": {
-    "name": "UDBGuiaCampus",
-    "slug": "UDBGuiaCampus",
+    "name": "UDB Guia Campus",
+    "slug": "udb-guia-campus",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
+    "assetBundlePatterns": ["**/*"],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Permite seleccionar fotos de los lugares",
+        "NSCameraUsageDescription": "Permite tomar fotos de los lugares",
+        "NSLocationWhenInUseUsageDescription": "Permite mostrar lugares cercanos"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#1a472a"
       },
-      "edgeToEdgeEnabled": true
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.fershiiii.udbguiacampus"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Permite mostrar lugares cercanos"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permite seleccionar fotos de los lugares"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "2e929aa3-4f7c-47f2-8285-ca4c8082cf9b"
+      }
     }
   }
 }
