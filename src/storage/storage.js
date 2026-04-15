@@ -1,189 +1,190 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const STORAGE_KEY = 'udb_lugares';
+const STORAGE_KEY = "udb_lugares";
 
-// 📌 Datos completos de la Universidad Don Bosco Soyapango - 18 lugares
+// 📌 Datos completos de la Universidad Don Bosco Soyapango - 18 lugares con coordenadas actualizadas
 const datosIniciales = [
   {
     id: 1,
-    nombre: 'Edificio Académico A',
-    tipo: 'Edificio',
-    descripcion: 'Aulas de ingeniería y sistemas',
-    lat: 13.7036,
-    lng: -89.2031,
+    nombre: "Edificio Académico A",
+    tipo: "Edificio",
+    descripcion: "Aulas de ingeniería y sistemas",
+    lat: 13.716048,
+    lng: -89.15337,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 2,
-    nombre: 'Edificio Académico B',
-    tipo: 'Edificio',
-    descripcion: 'Aulas de ciencias y matemáticas',
-    lat: 13.7039,
-    lng: -89.2028,
+    nombre: "Edificio Académico B",
+    tipo: "Edificio",
+    descripcion: "Aulas de ciencias y matemáticas",
+    lat: 13.715825,
+    lng: -89.15333,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 3,
-    nombre: 'Edificio Académico C',
-    tipo: 'Edificio',
-    descripcion: 'Aulas de idiomas y comunicación',
-    lat: 13.7042,
-    lng: -89.2025,
+    nombre: "Edificio Académico C",
+    tipo: "Edificio",
+    descripcion: "Aulas de idiomas y comunicación",
+    lat: 13.715248,
+    lng: -89.153233,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 4,
-    nombre: 'Edificio 2',
-    tipo: 'Edificio',
-    descripcion: 'Aulas de primer año',
-    lat: 13.7033,
-    lng: -89.2035,
+    nombre: "Edificio 2",
+    tipo: "Edificio",
+    descripcion: "Aulas de primer año",
+    lat: 13.715915,
+    lng: -89.154857,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 5,
-    nombre: 'Edificio 3',
-    tipo: 'Edificio',
-    descripcion: 'Aulas de segundo año',
-    lat: 13.7030,
-    lng: -89.2038,
+    nombre: "Edificio 3",
+    tipo: "Edificio",
+    descripcion: "Aulas de segundo año",
+    lat: 13.715813,
+    lng: -89.15509,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 6,
-    nombre: 'Edificio 4',
-    tipo: 'Edificio',
-    descripcion: 'Aulas de tercer año',
-    lat: 13.7027,
-    lng: -89.2041,
+    nombre: "Edificio 4",
+    tipo: "Edificio",
+    descripcion: "Aulas de tercer año",
+    lat: 13.715484,
+    lng: -89.155227,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 7,
-    nombre: 'Edificio 5',
-    tipo: 'Edificio',
-    descripcion: 'Aulas de cuarto año',
-    lat: 13.7024,
-    lng: -89.2044,
+    nombre: "Edificio 5",
+    tipo: "Edificio",
+    descripcion: "Aulas de cuarto año",
+    lat: 13.715052,
+    lng: -89.155111,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 8,
-    nombre: 'Edificio 6',
-    tipo: 'Edificio',
-    descripcion: 'Aulas de posgrado',
-    lat: 13.7021,
-    lng: -89.2047,
+    nombre: "Edificio 6",
+    tipo: "Edificio",
+    descripcion: "Aulas de posgrado",
+    lat: 13.714827,
+    lng: -89.155317,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 9,
-    nombre: 'Edificio 7',
-    tipo: 'Edificio',
-    descripcion: 'Talleres y laboratorios prácticos',
-    lat: 13.7018,
-    lng: -89.2050,
+    nombre: "Edificio 7",
+    tipo: "Edificio",
+    descripcion: "Talleres y laboratorios prácticos",
+    lat: 13.71451,
+    lng: -89.155259,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 10,
-    nombre: 'Edificio 8',
-    tipo: 'Edificio',
-    descripcion: 'Centro de investigaciones',
-    lat: 13.7015,
-    lng: -89.2053,
+    nombre: "Edificio 8",
+    tipo: "Edificio",
+    descripcion: "Centro de investigaciones",
+    lat: 13.7015, // ← Mantener coordenada original (no proporcionada)
+    lng: -89.2053, // ← Mantener coordenada original (no proporcionada)
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 11,
-    nombre: 'Magna A',
-    tipo: 'Salón',
-    descripcion: 'Salón de usos múltiples y conferencias',
-    lat: 13.7045,
-    lng: -89.2022,
+    nombre: "Magna A",
+    tipo: "Salón",
+    descripcion: "Salón de usos múltiples y conferencias",
+    lat: 13.71598,
+    lng: -89.153646,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 12,
-    nombre: 'Magna B',
-    tipo: 'Salón',
-    descripcion: 'Eventos académicos y culturales',
-    lat: 13.7048,
-    lng: -89.2019,
+    nombre: "Magna B",
+    tipo: "Salón",
+    descripcion: "Eventos académicos y culturales",
+    lat: 13.715712,
+    lng: -89.153639,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 13,
-    nombre: 'Magna C',
-    tipo: 'Salón',
-    descripcion: 'Ceremonias y graduaciones',
-    lat: 13.715020,
-    lng: -89.154311,
+    nombre: "Magna C",
+    tipo: "Salón",
+    descripcion: "Ceremonias y graduaciones",
+    lat: 13.715038,
+    lng: -89.154261,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 14,
-    nombre: 'Centro de Ciencias para la Tecnología, Optimización y Profesionalidad',
-    tipo: 'Laboratorio',
-    descripcion: 'Investigación y desarrollo tecnológico',
-    lat: 13.7020,
-    lng: -89.2040,
+    nombre:
+      "Centro de Ciencias para la Tecnología, Optimización y Profesionalidad",
+    tipo: "Laboratorio",
+    descripcion: "Investigación y desarrollo tecnológico",
+    lat: 13.715437,
+    lng: -89.155818,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 15,
-    nombre: 'Biblioteca',
-    tipo: 'Edificio',
-    descripcion: 'Área de estudio y consulta',
-    lat: 13.7040,
-    lng: -89.2025,
+    nombre: "Biblioteca",
+    tipo: "Edificio",
+    descripcion: "Área de estudio y consulta",
+    lat: 13.716809,
+    lng: -89.153561,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 16,
-    nombre: 'Oficinas Administrativas',
-    tipo: 'Oficina',
-    descripcion: 'Registro académico y becas',
-    lat: 13.7045,
-    lng: -89.2028,
+    nombre: "Oficinas Administrativas",
+    tipo: "Oficina",
+    descripcion: "Registro académico y becas",
+    lat: 13.715483,
+    lng: -89.152879,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 17,
-    nombre: 'Cafetería 1',
-    tipo: 'Cafetería',
-    descripcion: 'Comida rápida y refrigerios',
-    lat: 13.7035,
-    lng: -89.2030,
+    nombre: "Cafetería 1",
+    tipo: "Cafetería",
+    descripcion: "Comida rápida y refrigerios",
+    lat: 13.715093,
+    lng: -89.152754,
     fotos: [],
-    resenas: []
+    resenas: [],
   },
   {
     id: 18,
-    nombre: 'Cafetería 2',
-    tipo: 'Cafetería',
-    descripcion: 'Comedor principal y área de descanso',
-    lat: 13.7043,
-    lng: -89.2023,
+    nombre: "Cafetería 2",
+    tipo: "Cafetería",
+    descripcion: "Comedor principal y área de descanso",
+    lat: 13.714598,
+    lng: -89.155629,
     fotos: [],
-    resenas: []
-  }
+    resenas: [],
+  },
 ];
 
 // Forzar reinicio de datos (útil para probar)
@@ -213,10 +214,10 @@ export const guardarLugares = async (lugares) => {
 
 export const agregarFoto = async (placeId, uri) => {
   const lugares = await obtenerLugares();
-  const actualizados = lugares.map(lugar => 
-    lugar.id === placeId 
+  const actualizados = lugares.map((lugar) =>
+    lugar.id === placeId
       ? { ...lugar, fotos: [...(lugar.fotos || []), uri] }
-      : lugar
+      : lugar,
   );
   await guardarLugares(actualizados);
 };
@@ -224,10 +225,10 @@ export const agregarFoto = async (placeId, uri) => {
 export const agregarResena = async (placeId, texto) => {
   const lugares = await obtenerLugares();
   const nuevaResena = { texto, fecha: new Date().toLocaleDateString() };
-  const actualizados = lugares.map(lugar =>
+  const actualizados = lugares.map((lugar) =>
     lugar.id === placeId
       ? { ...lugar, resenas: [...(lugar.resenas || []), nuevaResena] }
-      : lugar
+      : lugar,
   );
   await guardarLugares(actualizados);
 };
